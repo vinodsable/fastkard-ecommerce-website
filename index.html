@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FastKard — quality products and a trendy collection, delivered to your doorstep.">
+  <meta name="theme-color" content="#10241f">
+  <title>FastKard</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="promo-strip">
+    <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+    Free delivery on orders above ₹500
+    <span class="promo-dot" aria-hidden="true"></span>
+    7-day easy returns
+  </div>
+
+  <header class="site-header">
+    <div class="nav-bar">
+
+      <a href="#" class="logo-link" aria-label="FastKard home">
+        <img src="images/logo.png" alt="FastKard" class="logo">
+      </a>
+
+      <form class="search-area" role="search" onsubmit="return false">
+        <label class="nav-select-wrap">
+          <span class="visually-hidden">Search category</span>
+          <select class="nav-select">
+            <option>All</option>
+          </select>
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </label>
+        <input type="search" class="nav-search" placeholder="Search products" aria-label="Search products">
+        <button type="submit" class="search-icon" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+
+      <div class="nav-actions">
+        <a href="#" class="nav-action" aria-label="Deliver to India">
+          <span class="icon-wrap"><i class="fa-solid fa-map-pin"></i></span>
+          <span class="nav-action-copy"><small>Deliver to</small><strong>India</strong></span>
+        </a>
+
+        <a href="#" class="nav-action" aria-label="Account and lists">
+          <span class="icon-wrap"><i class="fa-regular fa-user"></i></span>
+          <span class="nav-action-copy"><small>Hello, sign in</small><strong>Account</strong></span>
+        </a>
+
+        <a href="#" class="nav-action" aria-label="Returns and orders">
+          <span class="icon-wrap"><i class="fa-solid fa-box-open"></i></span>
+          <span class="nav-action-copy"><small>Returns</small><strong>&amp; Orders</strong></span>
+        </a>
+
+        <a href="#" class="nav-action cart-area" aria-label="Cart, 0 items">
+          <span class="icon-wrap">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="cart-badge">0</span>
+          </span>
+          <span class="nav-action-copy"><small>Your bag</small><strong>Cart</strong></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="categories-area">
+      <button class="all-categories" type="button">
+        <i class="fa-solid fa-border-all" aria-hidden="true"></i> All Categories
+      </button>
+
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link" href="#">Best Sellers</a>
+        <a class="nav-link" href="#">Mobiles &amp; Tablets</a>
+        <a class="nav-link" href="#">Electronics</a>
+        <a class="nav-link" href="#">Today's Deals</a>
+        <a class="nav-link" href="#">Fashion</a>
+        <a class="nav-link" href="#">Sports</a>
+        <a class="nav-link" href="#">Beauty &amp; Health</a>
+        <a class="nav-link" href="#">Home &amp; Kitchen</a>
+        <a class="nav-link" href="#">New Releases</a>
+        <a class="nav-link" href="#">More</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <section class="hero-section">
+      <div class="hero-text">
+        <p class="eyebrow">The edit · new season</p>
+        <h1>Welcome to FastKard</h1>
+        <p>Excellent quality and a trendy collection, delivered straight to your doorstep.</p>
+        <a href="#electronics" class="hero-btn">Shop now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+
+      <!-- Animated Product Showcase -->
+<div class="hero-products">
+
+    <div class="floating-product product-one">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"
+             alt="Headphones">
+    </div>
+
+    <div class="floating-product product-two">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"
+             alt="Sneakers">
+    </div>
+
+    <div class="floating-product product-three">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
+             alt="Smart Watch">
+    </div>
+
+    <div class="discount-badge">30% OFF</div>
+
+    <div class="shopping-badge">
+        🛒 Free Shopping
+    </div>
+
+</div>
+
+    </section>
+
+    <section class="trusticon-area" aria-label="Why shop with us">
+      <div class="trusticon">
+        <span class="trust-icon"><i class="fa-solid fa-truck-fast"></i></span>
+        <div><p>Free Delivery</p><p class="trusticon-subtext">On orders above ₹500</p></div>
+      </div>
+      <div class="trusticon">
+        <span class="trust-icon"><i class="fa-solid fa-lock"></i></span>
+        <div><p>Secure Payment</p><p class="trusticon-subtext">100% secure payment</p></div>
+      </div>
+      <div class="trusticon">
+        <span class="trust-icon"><i class="fa-solid fa-arrow-rotate-left"></i></span>
+        <div><p>Easy Returns</p><p class="trusticon-subtext">7-day return policy</p></div>
+      </div>
+      <div class="trusticon">
+        <span class="trust-icon"><i class="fa-solid fa-comments"></i></span>
+        <div><p>24/7 Support</p><p class="trusticon-subtext">We are here to help</p></div>
+      </div>
+      <div class="trusticon">
+        <span class="trust-icon"><i class="fa-regular fa-gem"></i></span>
+        <div><p>100% Genuine</p><p class="trusticon-subtext">Quality you can trust</p></div>
+      </div>
+    </section>
+
+    <section class="shop-section reveal" id="electronics">
+      <div class="shop-heading">
+        <h2>Electronics</h2>
+        <a href="#" class="shop-viewall">View all <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="card-box">
+        <a href="#" class="card"><img src="images/laptop.jpg" alt="Laptops" loading="lazy"><span class="card-title">Laptops</span></a>
+        <a href="#" class="card"><img src="images/tablet.jpg" alt="Tablets" loading="lazy"><span class="card-title">Tablets</span></a>
+        <a href="#" class="card"><img src="images/headphone.jpg" alt="Headphones" loading="lazy"><span class="card-title">Headphones</span></a>
+        <a href="#" class="card"><img src="images/speaker.jpg" alt="Speakers" loading="lazy"><span class="card-title">Speakers</span></a>
+        <a href="#" class="card"><img src="images/gaming.jpg" alt="Gaming" loading="lazy"><span class="card-title">Gaming</span></a>
+        <a href="#" class="card"><img src="images/desktop.jpg" alt="Desktops" loading="lazy"><span class="card-title">Desktops</span></a>
+      </div>
+    </section>
+
+    <section class="shop-section reveal">
+      <div class="shop-heading">
+        <h2>Fashion</h2>
+        <a href="#" class="shop-viewall">View all <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="card-box">
+        <a href="#" class="card"><img src="images/men.jpg" alt="Men" loading="lazy"><span class="card-title">Men</span></a>
+        <a href="#" class="card"><img src="images/women.jpg" alt="Women" loading="lazy"><span class="card-title">Women</span></a>
+        <a href="#" class="card"><img src="images/clothing.jpg" alt="Clothing" loading="lazy"><span class="card-title">Clothing</span></a>
+        <a href="#" class="card"><img src="images/girls.jpg" alt="Girls" loading="lazy"><span class="card-title">Girls</span></a>
+        <a href="#" class="card"><img src="images/shoes.jpg" alt="Shoes" loading="lazy"><span class="card-title">Shoes</span></a>
+        <a href="#" class="card"><img src="images/women-chunky.jpg" alt="Women Sandals" loading="lazy"><span class="card-title">Women Sandals</span></a>
+      </div>
+    </section>
+
+    <section class="shop-section reveal">
+      <div class="shop-heading">
+        <h2>Beauty</h2>
+        <a href="#" class="shop-viewall">View all <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="card-box">
+        <a href="#" class="card"><img src="images/makeup.jpg" alt="Makeup" loading="lazy"><span class="card-title">Makeup</span></a>
+        <a href="#" class="card"><img src="images/mirrors.jpg" alt="Mirrors" loading="lazy"><span class="card-title">Mirrors</span></a>
+        <a href="#" class="card"><img src="images/sponges.jpg" alt="Sponges" loading="lazy"><span class="card-title">Sponges</span></a>
+        <a href="#" class="card"><img src="images/makeup-kit.jpg" alt="Makeup kit" loading="lazy"><span class="card-title">Makeup kit</span></a>
+        <a href="#" class="card"><img src="images/skin-care.jpg" alt="Skincare" loading="lazy"><span class="card-title">Skincare</span></a>
+        <a href="#" class="card"><img src="images/brushes.jpg" alt="Brushes" loading="lazy"><span class="card-title">Brushes</span></a>
+      </div>
+    </section>
+
+    <section class="shop-section reveal">
+      <div class="shop-heading">
+        <h2>Home Decor</h2>
+        <a href="#" class="shop-viewall">View all <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="card-box">
+        <a href="#" class="card"><img src="images/candles.jpg" alt="Candles" loading="lazy"><span class="card-title">Candles</span></a>
+        <a href="#" class="card"><img src="images/decor.jpg" alt="Decor" loading="lazy"><span class="card-title">Decor</span></a>
+        <a href="#" class="card"><img src="images/duvet-covers.jpg" alt="Duvet Covers" loading="lazy"><span class="card-title">Duvet Covers</span></a>
+        <a href="#" class="card"><img src="images/elegance.jpg" alt="Elegance" loading="lazy"><span class="card-title">Elegance</span></a>
+        <a href="#" class="card"><img src="images/pillows.jpg" alt="Pillows" loading="lazy"><span class="card-title">Pillows</span></a>
+        <a href="#" class="card"><img src="images/light.jpg" alt="Lighting" loading="lazy"><span class="card-title">Lighting</span></a>
+      </div>
+    </section>
+
+    <section class="newsletter reveal">
+      <div>
+        <p class="eyebrow eyebrow-light">The list</p>
+        <h2>Get first access to new deals</h2>
+        <p>Join the FastKard list. One email a week, no spam.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="Enter your email" aria-label="Email address" autocomplete="email" required>
+        <button type="submit">Subscribe <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+        <p class="newsletter-msg" id="newsletterMsg" role="status"></p>
+      </form>
+    </section>
+
+    <div id="thankyou">
+      <h2>Thank you so much for your support</h2>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer1">
+      <div class="footer-col">
+        <h3>Get to Know Us</h3>
+        <a class="footer-link" href="#">About Us</a>
+        <a class="footer-link" href="#">Careers</a>
+        <a class="footer-link" href="#">Blog</a>
+        <a class="footer-link" href="#">FastKard Science</a>
+        <a class="footer-link" href="#">Support</a>
+      </div>
+      <div class="footer-col">
+        <h3>Connect with Us</h3>
+        <a class="footer-link" href="#"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i> Facebook</a>
+        <a class="footer-link" href="#"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> Twitter</a>
+        <a class="footer-link" href="#"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+      </div>
+      <div class="footer-col">
+        <h3>Make Money with Us</h3>
+        <a class="footer-link" href="#">Sell on FastKard</a>
+        <a class="footer-link" href="#">Protect and Build Your Brand</a>
+        <a class="footer-link" href="#">FastKard Global Selling</a>
+        <a class="footer-link" href="#">Become an Affiliate</a>
+        <a class="footer-link" href="#">Advertise Your Products</a>
+      </div>
+      <div class="footer-col">
+        <h3>Let Us Help You</h3>
+        <a class="footer-link" href="#">Your Account</a>
+        <a class="footer-link" href="#">Returns Centre</a>
+        <a class="footer-link" href="#">100% Purchase Protection</a>
+        <a class="footer-link" href="#">FastKard App Download</a>
+        <a class="footer-link" href="#">Help</a>
+      </div>
+    </div>
+
+    <div class="footer2">
+      <p>© 2026, FastKard.com, Inc. or its affiliates</p>
+      <p>FastKard and the FastKard logo are trademarks of FastKard.com, Inc. or its affiliates.</p>
+      <p>This is my demo website; I built it myself.</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

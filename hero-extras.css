@@ -1,0 +1,236 @@
+/* ==========================================================================
+   FASTKARD EXTRAS — paste at the VERY END of style.css (after the last line)
+   Nothing above is edited or overridden except where noted.
+   ========================================================================== */
+
+/* ---------- A. Hero floating layer (elements are created by the JS snippet) ---------- */
+.hero-text { position: relative; z-index: 2; }          /* keeps text above the floaters */
+
+.fk-hero-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fk-hero-fx.is-paused * { animation-play-state: paused !important; } /* saves battery off-screen */
+
+/* Floating product images */
+.fk-float {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  aspect-ratio: 1;
+  translate: calc(var(--fx-x, 0) * var(--depth, 20) * 1px) calc(var(--fx-y, 0) * var(--depth, 20) * 1px);
+  transition: translate .45s ease-out;
+  animation: fkPop .9s var(--ease) var(--pop, .6s) backwards;
+}
+.js body:not(.is-loaded) .fk-float { opacity: 0; }
+
+.fk-float-inner {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  border-radius: 24px;
+  rotate: var(--rot, 0deg);
+  background: color-mix(in srgb, var(--secondary) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--secondary) 36%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow:
+    0 24px 40px -18px rgba(0, 0, 0, .55),
+    0 0 44px -10px color-mix(in srgb, var(--accent) 50%, transparent);
+  animation: fkFloat var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
+}
+.fk-float img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+/* Badges: discount + cart */
+.fk-badge {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  animation: fkPop .9s var(--ease) var(--pop, 1s) backwards;
+}
+.js body:not(.is-loaded) .fk-badge { opacity: 0; }
+
+.fk-badge-discount {
+  width: clamp(64px, 7.4vw, 94px);
+  aspect-ratio: 1;
+  background: var(--accent);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: clamp(.95rem, 1.7vw, 1.4rem);
+  line-height: 1;
+  text-align: center;
+  box-shadow: 0 14px 28px -10px color-mix(in srgb, var(--accent) 70%, #000);
+}
+.fk-badge-discount span { display: block; animation: fkWobble 4s ease-in-out infinite; }
+.fk-badge-discount small { display: block; margin-top: 2px; font-size: .52em; font-weight: 600; letter-spacing: .06em; }
+.fk-badge-discount::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: fkPulse 2.4s ease-out infinite;
+}
+
+.fk-badge-cart {
+  width: clamp(48px, 5.4vw, 68px);
+  aspect-ratio: 1;
+  background: var(--secondary);
+  color: var(--primary);
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, .5);
+}
+.fk-badge-cart i { animation: fkCartRoll 3.6s ease-in-out infinite; }
+.fk-badge-cart .fk-plus {
+  position: absolute;
+  top: -6px; right: -6px;
+  display: grid;
+  place-items: center;
+  min-width: 24px; height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--primary);
+  font-size: .72rem;
+  font-weight: 700;
+  animation: fkPlus 3.6s ease-in-out infinite;
+}
+.fk-bob { animation: fkPop .9s var(--ease) var(--pop, 1s) backwards, fkBob 3.4s ease-in-out 1.2s infinite; }
+
+/* Glowing particles + decorative rings */
+.fk-spark {
+  position: absolute;
+  left: var(--l);
+  bottom: -12px;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 calc(var(--s) * 3) var(--c);
+  opacity: 0;
+  animation: fkRise var(--d) linear var(--dl) infinite;
+}
+.fk-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+  animation: fkSpin var(--spin, 46s) linear infinite;
+}
+.fk-glow {
+  position: absolute;
+  right: 6%; top: 14%;
+  width: min(46%, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 26%, transparent), transparent 68%);
+  filter: blur(14px);
+  animation: fkBreath 6s ease-in-out infinite;
+}
+
+/* ---------- B. Extra smooth touches for the rest of the site ---------- */
+/* Shimmer sweep across the "Shop now" button every few seconds */
+.hero-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, #fff 45%, transparent) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: fkBtnShine 4.8s ease-in-out 2.6s infinite;
+  pointer-events: none;
+}
+/* Header icons hop on hover */
+.nav-action:hover .icon-wrap i { animation: fkIconHop .5s var(--ease); }
+/* Trust icons get an expanding ring on hover */
+.trust-icon { position: relative; }
+.trust-icon::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  opacity: 0;
+}
+.trusticon:hover .trust-icon::after { animation: fkRing .8s ease-out; }
+/* Card images fade in softly once loaded (JS adds .is-ready; failsafe after 6s) */
+.js .card img {
+  opacity: 0;
+  transition: opacity .8s ease, transform .8s var(--ease);
+  animation: fkImgFailsafe 0s linear 6s forwards;
+}
+.js .card img.is-ready { opacity: 1; animation: none; }
+
+/* ---------- C. Keyframes ---------- */
+@keyframes fkFloat {
+  0%, 100% { translate: 0 0; rotate: var(--rot, 0deg); }
+  50% { translate: 0 -20px; rotate: calc(var(--rot, 0deg) + 3deg); }
+}
+@keyframes fkPop { from { opacity: 0; transform: translateY(46px) scale(.7); } }
+@keyframes fkBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+@keyframes fkWobble { 0%, 100% { rotate: -5deg; } 50% { rotate: 5deg; } }
+@keyframes fkPulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes fkCartRoll {
+  0%, 50%, 80%, 100% { transform: translateX(0) rotate(0); }
+  58% { transform: translateX(-4px) rotate(-10deg); }
+  66% { transform: translateX(3px) rotate(6deg); }
+  74% { transform: translateX(-1px) rotate(-3deg); }
+}
+@keyframes fkPlus {
+  0%, 52%, 94%, 100% { transform: scale(0); }
+  62% { transform: scale(1.3); }
+  70%, 90% { transform: scale(1); }
+}
+@keyframes fkRise {
+  0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+  15% { opacity: .9; }
+  100% { opacity: 0; transform: translate(var(--dx, 20px), -520px) scale(1.1); }
+}
+@keyframes fkSpin { to { rotate: 360deg; } }
+@keyframes fkBreath { 0%, 100% { opacity: .55; scale: .95; } 50% { opacity: 1; scale: 1.05; } }
+@keyframes fkBtnShine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+@keyframes fkIconHop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-5px) scale(1.12); } }
+@keyframes fkRing { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.7); } }
+@keyframes fkImgFailsafe { to { opacity: 1; } }
+
+/* ---------- D. Responsive ---------- */
+@media (max-width: 1100px) {
+  .fk-f-speaker { display: none; }
+}
+@media (max-width: 900px) and (min-width: 701px) {
+  .fk-float { opacity: .5; --size: 130px !important; left: auto; right: 6%; }
+  .fk-f-shoes { top: 22% !important; }
+  .fk-f-headphone { top: 56% !important; right: 22%; --size: 100px !important; }
+  .fk-f-watch { display: none; }
+  .fk-badge-discount { left: auto; right: 4%; top: 8% !important; }
+  .fk-badge-cart { display: none; }
+}
+@media (max-width: 700px) {
+  .hero-section { padding-bottom: 150px; }              /* room for the product strip */
+  .fk-float { left: auto; top: auto; bottom: 14px; width: var(--m-size, 80px); }
+  .fk-f-shoes { right: 14px; --m-size: 96px; }
+  .fk-f-headphone { right: 120px; bottom: 28px; --m-size: 78px; }
+  .fk-f-watch { right: 208px; bottom: 20px; --m-size: 68px; }
+  .fk-f-speaker { display: none; }
+  .fk-badge-discount { left: auto; right: 14px; top: 14px; width: 58px; font-size: .95rem; }
+  .fk-badge-cart { left: 14px; top: auto; bottom: 18px; width: 46px; }
+  .fk-glow { right: -10%; top: auto; bottom: -10%; width: 80%; }
+}
+
+/* ---------- E. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fk-spark, .fk-ring, .fk-glow, .hero-btn::after { display: none; }
+  .fk-float, .fk-float-inner, .fk-badge, .fk-badge * { animation: none !important; }
+  .js .card img { opacity: 1; }
+}
